@@ -1,0 +1,1090 @@
+"Screen1 As screen.'teamsHeroApp_ver1.0'":
+    LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+    OnVisible: |-
+        =UpdateContext({ varStyle: { topBarHeight:52, topBarTitleSize:12, topBarTitleLeftPadding:12, topBarIconRightPadding:12, topBarTitleLeftPaddingWithButton:8, iconSize:16, largeIconSize:50, iconPadding:12, spaceBetweenIcons:8, deletePageSideMargins:200, galleryBarHeight:70, searchBarHeight:32, deleteTextHeight:120, deleteConfirmButtonHeight:40, iconButtonFill:RGBA(0,0,0,0.2), iconButtonSmallWidth:30, iconFill: ColorValue("#6264A7"), dividerFill: ColorValue("#EAE9E8"), formLabelFontSize: 10.5, focusBorderColor: ColorValue("#000000"), focusBorderThickness: 2, borderStyle: BorderStyle.Dashed }});
+
+    LeftContainer1 As groupContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Visible: =Self.Width <> 0
+        Width: =Switch(Parent.Size, ScreenSize.Small, If(Or(newMode, editMode, itemSelected), 0, Parent.Width), 280)
+        ZIndex: =2
+
+        TopBar_LeftContainer1 As groupContainer:
+            DropShadow: =DropShadow.Light
+            Height: =varStyle.topBarHeight
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =Parent.Width
+            ZIndex: =3
+
+            AppNameLabel1 As label:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =BorderStyle.None
+                BorderThickness: =2
+                Color: =RGBA(51, 51, 51, 1)
+                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                FontWeight: =FontWeight.Semibold
+                Height: =Parent.Height
+                Role: =TextRole.Heading1
+                Size: =12
+                Text: ="発行済パスワード"
+                Width: =Parent.Width - varStyle.topBarTitleLeftPadding
+                X: =varStyle.topBarTitleLeftPadding
+                ZIndex: =4
+
+        LeftControlContainer1 As groupContainer:
+            DropShadow: =DropShadow.Light
+            Height: =varStyle.topBarHeight
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =Parent.Width
+            Y: =TopBar_LeftContainer1.Y + TopBar_LeftContainer1.Height
+            ZIndex: =5
+
+            IconButton_Add1 As groupContainer:
+                DropShadow: =DropShadow.Light
+                Height: =varStyle.searchBarHeight
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                Width: =Parent.Width -  varStyle.topBarIconRightPadding
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =6
+
+                IconButton_Add_Icon1 As icon.Add:
+                    BorderColor: =RGBA(0, 0, 0, 0)
+                    Color: =RGBA(0, 120, 212, 1)
+                    DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                    DisabledColor: =RGBA(220, 220, 220, 1)
+                    DisabledFill: =RGBA(0, 0, 0, 0)
+                    DisplayMode: =If(Or(newMode,editMode,deleteMode), DisplayMode.Disabled, DisplayMode.Edit)
+                    Height: =varStyle.largeIconSize
+                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                    HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                    HoverFill: =RGBA(0, 0, 0, 0)
+                    Icon: =Icon.Add
+                    PaddingBottom: =varStyle.iconPadding
+                    PaddingTop: =varStyle.iconPadding
+                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                    PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                    PressedFill: =RGBA(0, 0, 0, 0)
+                    Width: =varStyle.largeIconSize - 2 * varStyle.iconPadding
+                    X: =12
+                    Y: =(Parent.Height -  Self.Height) / 2
+                    ZIndex: =7
+
+                IconButton_Add_Label1 As label:
+                    BorderColor: =RGBA(0, 0, 0, 0)
+                    BorderStyle: =BorderStyle.None
+                    BorderThickness: =2
+                    Color: =RGBA(51, 51, 51, 1)
+                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                    DisabledColor: =RGBA(166, 166, 166, 1)
+                    DisplayMode: =If(Or(newMode,editMode,deleteMode), DisplayMode.Disabled, DisplayMode.Edit)
+                    FocusedBorderThickness: =2
+                    Font: =Font.'Segoe UI'
+                    Height: =Parent.Height
+                    Size: =10.5
+                    Text: ="新しいパスワード"
+                    Width: =Parent.Width - IconButton_Add_Icon1.X - IconButton_Add_Icon1.Width
+                    X: =IconButton_Add_Icon1.X + IconButton_Add_Icon1.Width
+                    ZIndex: =8
+
+                TouchTarget_New1 As rectangle:
+                    AccessibleLabel: =Self.Tooltip
+                    BorderColor: =RGBA(0, 0, 0, 0)
+                    BorderStyle: =varStyle.borderStyle
+                    BorderThickness: =2
+                    DisabledFill: =RGBA(0, 0, 0, 0)
+                    DisplayMode: =If(Or(newMode,editMode,deleteMode), DisplayMode.Disabled, DisplayMode.Edit)
+                    Fill: =RGBA(0, 0, 0, 0)
+                    FocusedBorderColor: =varStyle.focusBorderColor
+                    FocusedBorderThickness: =varStyle.focusBorderThickness
+                    Height: =Parent.Height
+                    HoverFill: =varStyle.iconButtonFill
+                    OnSelect: |-
+                        =NewForm(EditForm1); UpdateContext({newMode: true, showPassword: false});
+                    PressedFill: =RGBA(0, 0, 0, 0)
+                    TabIndex: =0
+                    Tooltip: ="新しいレコード"
+                    Width: =Parent.Width
+                    ZIndex: =9
+
+        BrowseGallery1 As gallery.BrowseLayout_Vertical_TwoTextOneImageVariant_pcfCore:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            Default: =CurrentItem
+            DelayItemLoading: =true
+            DisplayMode: =If(Or(newMode,editMode,deleteMode), DisplayMode.Disabled, DisplayMode.Edit)
+            FocusedBorderColor: =RGBA(0, 120, 212, 1)
+            FocusedBorderThickness: =2
+            Height: =Parent.Height - 2 * varStyle.topBarHeight
+            Items: =発行済パスワード
+            Layout: =Layout.Vertical
+            LoadingSpinner: =LoadingSpinner.Data
+            OnSelect: |-
+                =UpdateContext({ itemSelected: true, CurrentItem: ThisItem, showPassword: false })
+            TabIndex: =0
+            TemplateFill: =If(Self.IsSelected, RGBA(0,0,0,0.05), RGBA(0,0,0,0))
+            TemplatePadding: =0
+            TemplateSize: =48
+            Width: =Parent.Width
+            Y: =LeftControlContainer1.Y + LeftControlContainer1.Height
+            ZIndex: =10
+
+            Rectangle1 As rectangle:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(0,0,0,0)
+                Fill: =RGBA(0,0,0,0)
+                FocusedBorderColor: =RGBA(0, 120, 212, 1)
+                Height: =Parent.TemplateHeight
+                HoverFill: =RGBA(0,0,0,0)
+                OnSelect: =Select(Parent)
+                PressedFill: =RGBA(0,0,0,0)
+                TabIndex: =0
+                Width: =Parent.TemplateWidth
+                ZIndex: =1
+
+            Image1 As image:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =BorderStyle.None
+                BorderThickness: =2
+                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                Height: =28
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Image: =ThisItem.用途URL
+                OnSelect: =Select(Parent)
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                Width: =28
+                X: =12
+                Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+                ZIndex: =2
+
+            Title1 As ラベル:
+                Alignment: =Align.Left
+                DisplayMode: =DisplayMode.Edit
+                Font: =Font.'Segoe UI'
+                FontSize: =10.5
+                FontWeight: =FontWeight.Semibold
+                Height: =24
+                OnSelect: =Select(Parent)
+                Overflow: ='Label.Overflow'.Hidden
+                TabIndex: =-1
+                Text: =ThisItem.件名
+                TextRole: ='Label.TextRole'.Default
+                VerticalAlignment: =VerticalAlign.Top
+                Width: =Parent.TemplateWidth - Self.X - 8
+                X: =Image1.X + Image1.Width + 12
+                Y: =((Parent.TemplateHeight - 36) / 2) - 4
+                ZIndex: =3
+
+            Subtitle1 As ラベル:
+                Alignment: =Align.Left
+                DisplayMode: =DisplayMode.Edit
+                Font: =Font.'Segoe UI'
+                FontSize: =9
+                FontWeight: =FontWeight.Normal
+                Height: =24
+                OnSelect: =Select(Parent)
+                Overflow: ='Label.Overflow'.Hidden
+                TabIndex: =-1
+                Text: =ThisItem.作成日
+                TextRole: ='Label.TextRole'.Default
+                VerticalAlignment: =VerticalAlign.Top
+                Width: =Title1.Width
+                X: =Title1.X
+                Y: =Title1.Y + Title1.Height - 6
+                ZIndex: =4
+
+    LeftRightDivider1 As rectangle:
+        BorderColor: =RGBA(166, 166, 166, 1)
+        BorderStyle: =BorderStyle.None
+        BorderThickness: =2
+        DisabledFill: =RGBA(166, 166, 166, 1)
+        Fill: =varStyle.dividerFill
+        FocusedBorderColor: =RGBA(0, 120, 212, 1)
+        Height: =Parent.Height
+        HoverFill: =RGBA(0, 120, 212, 1)
+        PressedFill: =RGBA(0, 120, 212, 1)
+        Width: =1
+        X: =LeftContainer1.Width
+        ZIndex: =11
+
+    RightContainer1 As groupContainer:
+        DropShadow: =DropShadow.Light
+        Height: =Parent.Height
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Visible: =Self.Width <> 0
+        Width: =Parent.Width - Self.X
+        X: =LeftContainer1.Width
+        ZIndex: =12
+
+        TopBar_RightContainer1 As groupContainer:
+            DropShadow: =DropShadow.Light
+            Height: =varStyle.topBarHeight
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Width: =Parent.Width
+            ZIndex: =1
+
+            TimerCancel1 As timer:
+                BorderColor: =RGBA(0, 120, 212, 1)
+                BorderStyle: =BorderStyle.None
+                DisabledBorderColor: =RGBA(244, 244, 244, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                Duration: =200
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                Height: =0
+                HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                OnTimerEnd: =SetFocus(IconButton_Cancel1)
+                PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedColor: =RGBA(255, 255, 255, 1)
+                PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                Size: =10.5
+                Start: =Or(editMode, newMode)
+                TabIndex: =-1
+                Text: =""
+                Visible: =false
+                Width: =0
+                ZIndex: =14
+
+            TimerDeleteCancelled1 As timer:
+                BorderColor: =RGBA(0, 120, 212, 1)
+                BorderStyle: =BorderStyle.None
+                DisabledBorderColor: =RGBA(244, 244, 244, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                Duration: =200
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                Height: =0
+                HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                OnTimerEnd: |-
+                    =SetFocus(IconButton_Delete1); UpdateContext({deleteCancelled:false});
+                PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedColor: =RGBA(255, 255, 255, 1)
+                PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                Size: =10.5
+                Start: =deleteCancelled
+                TabIndex: =-1
+                Text: =""
+                Visible: =false
+                Width: =0
+                ZIndex: =15
+
+            IconButton_Back1 As icon.ChevronLeft:
+                AccessibleLabel: =Self.Tooltip
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Color: =RGBA(0, 120, 212, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(220, 220, 220, 1)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =varStyle.largeIconSize
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Icon: =Icon.ChevronLeft
+                OnSelect: |-
+                    =UpdateContext({itemSelected:false})
+                PaddingBottom: =varStyle.iconPadding
+                PaddingLeft: =varStyle.iconPadding
+                PaddingRight: =varStyle.iconPadding
+                PaddingTop: =varStyle.iconPadding
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                TabIndex: =0
+                Tooltip: ="戻る"
+                Visible: =If(App.ActiveScreen.Size = ScreenSize.Small, And(!editMode, !newMode, !deleteMode), false)
+                Width: =varStyle.largeIconSize
+                X: =varStyle.topBarTitleLeftPadding
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =20
+
+            IconButton_Delete1 As icon.Trash:
+                AccessibleLabel: =Self.Tooltip
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Color: =RGBA(0, 120, 212, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(220, 220, 220, 1)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =varStyle.largeIconSize
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Icon: =Icon.Trash
+                OnSelect: |-
+                    =UpdateContext({deleteMode:true, deleteCancelled:false, selectedRecord: BrowseGallery1.Selected })
+                PaddingBottom: =varStyle.iconPadding
+                PaddingLeft: =varStyle.iconPadding
+                PaddingRight: =varStyle.iconPadding
+                PaddingTop: =varStyle.iconPadding
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                TabIndex: =0
+                Tooltip: ="削除"
+                Visible: =And(!editMode, !newMode, !deleteMode)
+                Width: =varStyle.largeIconSize
+                X: =IconButton_Edit1.X - varStyle.spaceBetweenIcons - Self.Width
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =22
+
+            IconButton_Edit1 As icon.Edit:
+                AccessibleLabel: =Self.Tooltip
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Color: =RGBA(0, 120, 212, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(220, 220, 220, 1)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =varStyle.largeIconSize
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Icon: =Icon.Edit
+                OnSelect: |-
+                    =UpdateContext({selectedRecord: BrowseGallery1.Selected, editMode:true})
+                PaddingBottom: =varStyle.iconPadding
+                PaddingLeft: =varStyle.iconPadding
+                PaddingRight: =varStyle.iconPadding
+                PaddingTop: =varStyle.iconPadding
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                TabIndex: =0
+                Tooltip: ="編集"
+                Visible: =And(!editMode, !newMode, !deleteMode)
+                Width: =varStyle.largeIconSize
+                X: =Parent.Width - Self.Width - varStyle.topBarTitleLeftPadding
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =23
+
+            IconButton_Cancel1 As icon.Cancel:
+                AccessibleLabel: =Self.Tooltip
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Color: =RGBA(0, 120, 212, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(220, 220, 220, 1)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =varStyle.largeIconSize
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Icon: =Icon.Cancel
+                OnSelect: |-
+                    =ResetForm(EditForm1); UpdateContext({editMode: false, newMode: false});
+                PaddingBottom: =varStyle.iconPadding
+                PaddingLeft: =varStyle.iconPadding
+                PaddingRight: =varStyle.iconPadding
+                PaddingTop: =varStyle.iconPadding
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                TabIndex: =0
+                Tooltip: ="キャンセル"
+                Visible: =Or(editMode, newMode)
+                Width: =varStyle.largeIconSize
+                X: =IconButton_Accept1.X - varStyle.spaceBetweenIcons - Self.Width
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =24
+
+            IconButton_Accept1 As icon.Check:
+                AccessibleLabel: =Self.Tooltip
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Color: =RGBA(0, 120, 212, 1)
+                DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                DisabledColor: =RGBA(220, 220, 220, 1)
+                DisabledFill: =RGBA(0, 0, 0, 0)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =varStyle.largeIconSize
+                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                HoverColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                HoverFill: =RGBA(0, 0, 0, 0)
+                Icon: =Icon.Check
+                OnSelect: =SubmitForm(EditForm1)
+                PaddingBottom: =varStyle.iconPadding
+                PaddingLeft: =varStyle.iconPadding
+                PaddingRight: =varStyle.iconPadding
+                PaddingTop: =varStyle.iconPadding
+                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                PressedColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedFill: =RGBA(0, 0, 0, 0)
+                TabIndex: =0
+                Tooltip: ="レコードを保存する"
+                Visible: =Or(editMode, newMode)
+                Width: =varStyle.largeIconSize
+                X: =Parent.Width - Self.Width - varStyle.topBarTitleLeftPadding
+                Y: =(Parent.Height -  Self.Height) / 2
+                ZIndex: =25
+
+        DeleteConfirmOverlay1 As groupContainer:
+            DropShadow: =DropShadow.Light
+            Height: =Parent.Height
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Visible: =If(deleteMode, true, false)
+            Width: =Parent.Width
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+            ZIndex: =2
+
+            TimerSetFocus1 As timer:
+                BorderColor: =RGBA(0, 120, 212, 1)
+                BorderStyle: =BorderStyle.None
+                DisabledBorderColor: =RGBA(244, 244, 244, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                Duration: =If(LeftContainer1.Width = 0, 2500, 200)
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                Height: =0
+                HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                OnTimerEnd: =SetFocus(DeleteCancelBtn1)
+                PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedColor: =RGBA(255, 255, 255, 1)
+                PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                Size: =10.5
+                Start: =deleteMode
+                TabIndex: =-1
+                Text: =""
+                Visible: =false
+                Width: =0
+                ZIndex: =17
+
+            TimerShowDeleteText1 As timer:
+                BorderColor: =RGBA(0, 120, 212, 1)
+                BorderStyle: =BorderStyle.None
+                DisabledBorderColor: =RGBA(244, 244, 244, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                Duration: =200
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                Height: =0
+                HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                OnTimerEnd: |-
+                    =UpdateContext({deletePromptString:"このレコードを削除しますか?"})
+                OnTimerStart: |-
+                    =UpdateContext({deletePromptString:""})
+                PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedColor: =RGBA(255, 255, 255, 1)
+                PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                Size: =10.5
+                Start: =deleteMode
+                TabIndex: =-1
+                Text: =""
+                Visible: =false
+                Width: =0
+                ZIndex: =18
+
+            DeleteText1 As label:
+                Align: =Align.Center
+                Color: =RGBA(50, 49, 48, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                Font: =Font.'Segoe UI'
+                Height: =120
+                Live: =Live.Assertive
+                Text: =deletePromptString
+                Width: =Min(350, Parent.Width * 0.8) 
+                X: =(Parent.Width - Self.Width) / 2
+                Y: =(Parent.Height - (Self.Height + varStyle.iconPadding + DeleteConfirmBtn1.Height)) / 2
+                ZIndex: =19
+
+            DeleteConfirmBtn1 As button:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =32
+                OnSelect: |-
+                    =Remove(発行済パスワード, selectedRecord); If(IsEmpty(Errors(発行済パスワード, selectedRecord)), UpdateContext( { CurrentItem: First(発行済パスワード), itemSelected:false, editMode:false, newMode:false, deleteMode:false}));
+                RadiusBottomLeft: =3
+                RadiusBottomRight: =3
+                RadiusTopLeft: =3
+                RadiusTopRight: =3
+                Text: ="削除"
+                Width: =96
+                X: =(Parent.Width - (Self.Width * 2 + varStyle.iconPadding)) / 2 + DeleteCancelBtn1.Width + varStyle.iconPadding
+                Y: =DeleteText1.Y + DeleteText1.Height+varStyle.iconPadding
+                ZIndex: =26
+
+            DeleteCancelBtn1 As button:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =32
+                OnSelect: |-
+                    =UpdateContext({deleteMode:false, deleteCancelled:true})
+                RadiusBottomLeft: =3
+                RadiusBottomRight: =3
+                RadiusTopLeft: =3
+                RadiusTopRight: =3
+                Text: ="キャンセル"
+                Width: =96
+                X: =(Parent.Width - (Self.Width * 2 + varStyle.iconPadding)) / 2
+                Y: =DeleteText1.Y + DeleteText1.Height+varStyle.iconPadding
+                ZIndex: =27
+
+        EditForm1 As form:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            DataSource: =発行済パスワード
+            DefaultMode: =If(newMode, FormMode.New, If(editMode, FormMode.Edit, FormMode.View))
+            Height: =460
+            Item: =If(BrowseGallery1.DisplayMode = DisplayMode.Disabled, selectedRecord, BrowseGallery1.Selected)
+            NumberOfColumns: =1
+            OnFailure: =Notify("保存できません。フォームにエラーがないか確認してください。",NotificationType.Error)
+            OnSuccess: |-
+                =UpdateContext({ CurrentItem: Self.LastSubmit, editMode: false, newMode: false })
+            Visible: =!deleteMode
+            Width: =Parent.Width
+            Y: =TopBar_RightContainer1.Y + TopBar_RightContainer1.Height
+            ZIndex: =3
+
+            件名_DataCard1 As typedDataCard.pcfCoreTextualEditCard:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                BorderStyle: =BorderStyle.Solid
+                DataField: ="ya_subject"
+                Default: =ThisItem.件名
+                DisplayMode: =Parent.DisplayMode
+                DisplayName: =DataSourceInfo([@発行済パスワード],DataSourceInfo.DisplayName,"ya_subject")
+                Fill: =RGBA(0, 0, 0, 0)
+                Height: =70
+                MaxLength: =DataSourceInfo([@発行済パスワード], DataSourceInfo.MaxLength, "ya_subject")
+                Required: =true
+                Update: =DataCardValue1.Value
+                Width: =1086
+                WidthFit: =true
+                X: =0
+                Y: =0
+                ZIndex: =22
+
+                DataCardKey1 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =22
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.DisplayName
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.DisplayName
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =10
+                    ZIndex: =1
+
+                "DataCardValue1 As 'テキスト ボックス'":
+                    AccessibleLabel: =Parent.DisplayName
+                    DisplayMode: =Parent.DisplayMode
+                    Font: =Font.'Segoe UI'
+                    FontSize: =10.5
+                    FontWeight: =FontWeight.Normal
+                    Height: =32
+                    Mode: ="SingleLine"
+                    Required: =Parent.Required
+                    Tooltip: =Parent.DisplayName
+                    Value: =Parent.Default
+                    Width: =Parent.Width - 48
+                    X: =24
+                    Y: =DataCardKey1.Y + DataCardKey1.Height + 4
+                    ZIndex: =2
+
+                ErrorMessage1 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    Color: =Color.Red
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.Error
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.Error
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =DataCardValue1.Y + DataCardValue1.Height
+                    ZIndex: =3
+
+                StarVisible1 As ラベル:
+                    Alignment: =Align.Center
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: ="*"
+                    TextRole: ='Label.TextRole'.Default
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =30
+                    X: =0
+                    Y: =DataCardKey1.Y
+                    ZIndex: =4
+
+            パスワード_DataCard1 As typedDataCard.pcfCoreTextualEditCard:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                BorderStyle: =BorderStyle.Solid
+                DataField: ="ya_password"
+                Default: =ThisItem.パスワード
+                DisplayMode: =Parent.DisplayMode
+                DisplayName: =DataSourceInfo([@発行済パスワード],DataSourceInfo.DisplayName,"ya_password")
+                Fill: =RGBA(0, 0, 0, 0)
+                Height: =70
+                MaxLength: =DataSourceInfo([@発行済パスワード], DataSourceInfo.MaxLength, "ya_password")
+                Required: =false
+                Update: =ThisItem.パスワード
+                Width: =1086
+                WidthFit: =true
+                X: =0
+                Y: =1
+                ZIndex: =22
+
+                DataCardKey3 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =22
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.DisplayName
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.DisplayName
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =10
+                    ZIndex: =1
+
+                "DataCardValue3 As 'テキスト ボックス'":
+                    AccessibleLabel: =Parent.DisplayName
+                    DisplayMode: =DisplayMode.View
+                    Font: =Font.'Segoe UI'
+                    FontSize: =10.5
+                    FontWeight: =FontWeight.Normal
+                    Height: =32
+                    Mode: ="SingleLine"
+                    Required: =Parent.Required
+                    Tooltip: =Parent.DisplayName
+                    Value: =If(IsBlank(Parent.Default), If(newMode, "保存すると生成します", "値がありません（生成中・消去済み・閲覧の権限なし）"), showPassword, Parent.Default, "●●●●●●●●")
+                    Width: =Parent.Width - 48
+                    X: =24
+                    Y: =DataCardKey3.Y + DataCardKey3.Height + 4
+                    ZIndex: =2
+
+                ErrorMessage2 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    Color: =Color.Red
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.Error
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.Error
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =DataCardValue3.Y + DataCardValue3.Height
+                    ZIndex: =3
+
+                StarVisible2 As ラベル:
+                    Alignment: =Align.Center
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: ="*"
+                    TextRole: ='Label.TextRole'.Default
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =30
+                    X: =0
+                    Y: =DataCardKey3.Y
+                    ZIndex: =4
+
+            パスワードのヒント_DataCard1 As typedDataCard.pcfCoreTextualEditCard:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                BorderStyle: =BorderStyle.Solid
+                DataField: ="ya_passwordhint"
+                Default: =ThisItem.パスワードのヒント
+                DisplayMode: =Parent.DisplayMode
+                DisplayName: =DataSourceInfo([@発行済パスワード],DataSourceInfo.DisplayName,"ya_passwordhint")
+                Fill: =RGBA(0, 0, 0, 0)
+                Height: =70
+                MaxLength: =DataSourceInfo([@発行済パスワード], DataSourceInfo.MaxLength, "ya_passwordhint")
+                Required: =false
+                Update: =DataCardValue4.Value
+                Width: =1086
+                WidthFit: =true
+                X: =0
+                Y: =2
+                ZIndex: =22
+
+                DataCardKey4 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =22
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.DisplayName
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.DisplayName
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =10
+                    ZIndex: =1
+
+                "DataCardValue4 As 'テキスト ボックス'":
+                    AccessibleLabel: =Parent.DisplayName
+                    DisplayMode: =Parent.DisplayMode
+                    Font: =Font.'Segoe UI'
+                    FontSize: =10.5
+                    FontWeight: =FontWeight.Normal
+                    Height: =32
+                    Mode: ="SingleLine"
+                    Required: =Parent.Required
+                    Tooltip: =Parent.DisplayName
+                    Value: =Parent.Default
+                    Width: =Parent.Width - 48
+                    X: =24
+                    Y: =DataCardKey4.Y + DataCardKey4.Height + 4
+                    ZIndex: =2
+
+                ErrorMessage3 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    Color: =Color.Red
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.Error
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.Error
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =DataCardValue4.Y + DataCardValue4.Height
+                    ZIndex: =3
+
+                StarVisible3 As ラベル:
+                    Alignment: =Align.Center
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: ="*"
+                    TextRole: ='Label.TextRole'.Default
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =30
+                    X: =0
+                    Y: =DataCardKey4.Y
+                    ZIndex: =4
+
+            用途_DataCard1 As typedDataCard.pcfCoreTextualMultiLineEditCard:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                BorderStyle: =BorderStyle.Solid
+                DataField: ="ya_purpose"
+                Default: =ThisItem.用途
+                DisplayMode: =Parent.DisplayMode
+                DisplayName: =DataSourceInfo([@発行済パスワード],DataSourceInfo.DisplayName,"ya_purpose")
+                Fill: =RGBA(0, 0, 0, 0)
+                Height: =168
+                Required: =false
+                Update: =DataCardValue5.Value
+                Width: =1086
+                WidthFit: =true
+                X: =0
+                Y: =3
+                ZIndex: =22
+
+                DataCardKey5 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =22
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.DisplayName
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.DisplayName
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =10
+                    ZIndex: =1
+
+                "DataCardValue5 As 'テキスト ボックス'":
+                    AccessibleLabel: =Parent.DisplayName
+                    DisplayMode: =Parent.DisplayMode
+                    Font: =Font.'Segoe UI'
+                    FontSize: =10.5
+                    FontWeight: =FontWeight.Normal
+                    Height: =120
+                    Mode: ="Multiline"
+                    Required: =Parent.Required
+                    Tooltip: =Parent.DisplayName
+                    Value: =Parent.Default
+                    Width: =Parent.Width - 48
+                    X: =24
+                    Y: =DataCardKey5.Y + DataCardKey5.Height + 4
+                    ZIndex: =2
+
+                ErrorMessage4 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    Color: =Color.Red
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.Error
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.Error
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =DataCardValue5.Y + DataCardValue5.Height
+                    ZIndex: =3
+
+                StarVisible4 As ラベル:
+                    Alignment: =Align.Center
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: ="*"
+                    TextRole: ='Label.TextRole'.Default
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =30
+                    X: =0
+                    Y: =DataCardKey5.Y
+                    ZIndex: =4
+
+            用途URL_DataCard1 As typedDataCard.pcfCoreUrlEditCard:
+                BorderColor: =RGBA(166, 166, 166, 1)
+                BorderStyle: =BorderStyle.Solid
+                DataField: ="ya_purposeurl"
+                Default: =ThisItem.用途URL
+                DisplayMode: =Parent.DisplayMode
+                DisplayName: =DataSourceInfo([@発行済パスワード],DataSourceInfo.DisplayName,"ya_purposeurl")
+                Fill: =RGBA(0, 0, 0, 0)
+                Height: =70
+                Required: =false
+                Update: =DataCardValue6.Value
+                Width: =1086
+                WidthFit: =true
+                X: =0
+                Y: =4
+                ZIndex: =22
+
+                DataCardKey6 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =22
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.DisplayName
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.DisplayName
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =10
+                    ZIndex: =1
+
+                "DataCardValue6 As 'テキスト ボックス'":
+                    AccessibleLabel: =Parent.DisplayName
+                    DisplayMode: =Parent.DisplayMode
+                    Font: =Font.'Segoe UI'
+                    FontSize: =10.5
+                    FontWeight: =FontWeight.Normal
+                    Height: =32
+                    Mode: ="SingleLine"
+                    Required: =Parent.Required
+                    Tooltip: =Parent.DisplayName
+                    Value: =Parent.Default
+                    Width: =Parent.Width - 48
+                    X: =24
+                    Y: =DataCardKey6.Y + DataCardKey6.Height + 4
+                    ZIndex: =2
+
+                ErrorMessage5 As ラベル:
+                    Alignment: =Align.Left
+                    AutoHeight: =true
+                    Color: =Color.Red
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontSize: =9
+                    FontWeight: =FontWeight.Normal
+                    Height: =30
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: =Parent.Error
+                    TextRole: ='Label.TextRole'.Default
+                    Tooltip: =Parent.Error
+                    VerticalAlignment: =VerticalAlign.Middle
+                    Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =Parent.Width - 48
+                    Wrap: =true
+                    X: =24
+                    Y: =DataCardValue6.Y + DataCardValue6.Height
+                    ZIndex: =3
+
+                StarVisible5 As ラベル:
+                    Alignment: =Align.Center
+                    DisplayMode: =DisplayMode.Edit
+                    Font: =Font.'Segoe UI'
+                    FontWeight: =FontWeight.Normal
+                    Height: =20
+                    Overflow: ='Label.Overflow'.Hidden
+                    Text: ="*"
+                    TextRole: ='Label.TextRole'.Default
+                    VerticalAlignment: =VerticalAlign.Bottom
+                    Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                    Width: =30
+                    X: =0
+                    Y: =DataCardKey6.Y
+                    ZIndex: =4
+
+        TopBottomDivider1 As rectangle:
+            BorderColor: =RGBA(166, 166, 166, 1)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(166, 166, 166, 1)
+            Fill: =varStyle.dividerFill
+            FocusedBorderColor: =RGBA(0, 120, 212, 1)
+            Height: =1
+            HoverFill: =RGBA(0, 120, 212, 1)
+            PressedFill: =RGBA(0, 120, 212, 1)
+            Width: =Parent.Width
+            Y: =TopBar_RightContainer1.Height
+            ZIndex: =4
+
+        ShowPasswordButton As ボタン:
+            Alignment: =Align.Center
+            ButtonType: ='Button.ButtonType'.Standard
+            DisplayMode: =If(editMode, DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Normal
+            Height: =36
+            OnSelect: |-
+                =If(IsBlank(パスワード_DataCard1.Default), Refresh(発行済パスワード), UpdateContext({showPassword: !showPassword}))
+            Text: =If(IsBlank(パスワード_DataCard1.Default), "再読み込み", showPassword, "パスワードを隠す", "パスワードを表示する")
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =And(!deleteMode, !newMode)
+            Width: =180
+            X: =EditForm1.X + 24
+            Y: =EditForm1.Y + EditForm1.Height + 12
+            ZIndex: =5
+
+        Button1 As ボタン:
+            Alignment: =Align.Center
+            ButtonType: ='Button.ButtonType'.Primary
+            DisplayMode: =If(IsBlank(パスワード_DataCard1.Default), DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Normal
+            Height: =36
+            OnSelect: |-
+                =Copy(パスワード_DataCard1.Default); Notify("パスワードをコピーしました。", NotificationType.Success)
+            Text: ="パスワードをコピーする"
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =And(!deleteMode, !newMode)
+            Width: =180
+            X: =ShowPasswordButton.X + ShowPasswordButton.Width + 12
+            Y: =EditForm1.Y + EditForm1.Height + 12
+            ZIndex: =6

@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ya_aoba_defaultlength">
+  <defaultvalue>20</defaultvalue>
+  <description default="行で長さを指定しなかったときの文字数 (8 ～ 64)">
+    <label description="行で長さを指定しなかったときの文字数 (8 ～ 64)" languagecode="1041" />
+  </description>
+  <displayname default="Aoba パスワードの長さの既定値">
+    <label description="Aoba パスワードの長さの既定値" languagecode="1041" />
+  </displayname>
+  <introducedversion>1.1.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

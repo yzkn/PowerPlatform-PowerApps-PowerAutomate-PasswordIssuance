@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ya_aoba_retentiondays">
+  <defaultvalue>0</defaultvalue>
+  <description default="発行からこの日数が過ぎたパスワードの値を消す (行は残る)。0 にすると消さない">
+    <label description="発行からこの日数が過ぎたパスワードの値を消す (行は残る)。0 にすると消さない" languagecode="1041" />
+  </description>
+  <displayname default="Aoba パスワードを消すまでの日数">
+    <label description="Aoba パスワードを消すまでの日数" languagecode="1041" />
+  </displayname>
+  <introducedversion>1.1.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>
