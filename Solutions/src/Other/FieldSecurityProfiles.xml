@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Aoba パスワードの閲覧" description="発行済パスワードの列「パスワード」を読めるようにする。行を見られるかどうかは、セキュリティ ロールと行の共有で決まる" fieldsecurityprofileid="{ad270f70-b869-5464-922e-f38396699bcb}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>ya_issuedpassword</EntityName>
+        <AttributeName>ya_password</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>0</CanUpdate>
+        <CanCreate>0</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

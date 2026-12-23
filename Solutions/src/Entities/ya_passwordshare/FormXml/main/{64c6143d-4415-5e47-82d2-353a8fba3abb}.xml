@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{64c6143d-4415-5e47-82d2-353a8fba3abb}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{af4a5154-0385-5565-8b6a-b225501a33c1}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{f03b4aab-38d2-5b2d-840f-87660c85c69d}" name="General"><labels><label description="共有を終えるときは、行を削除せずに非アクティブ化してください。相手や対象を変えるときは、この行を非アクティブ化して新しい行を作ってください。" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{242ad467-8826-598f-845e-8e01aff79f15}"><labels><label description="名前" languagecode="1041" /></labels><control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" /></cell></row>
+<row><cell id="{98c008f1-daeb-551c-98d3-ff82f129e39e}"><labels><label description="対象のパスワード" languagecode="1041" /></labels><control id="ya_target" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_target" /></cell></row>
+<row><cell id="{80904f3f-6107-5a72-a5e7-204423039ae4}"><labels><label description="共有する相手" languagecode="1041" /></labels><control id="ya_recipient" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_recipient" /></cell></row>
+<row><cell id="{e1ce744f-132a-5f22-b93b-935cfcd0df73}"><labels><label description="有効期限" languagecode="1041" /></labels><control id="ya_expireson" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_expireson" /></cell></row>
+</rows></section></sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true"><Everyone /></DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>

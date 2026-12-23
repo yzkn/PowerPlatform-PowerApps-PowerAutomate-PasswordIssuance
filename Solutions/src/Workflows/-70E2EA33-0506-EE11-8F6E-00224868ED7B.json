@@ -1,0 +1,277 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_d295d"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedoffice365_aoba"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Aoba パスワードの長さの既定値 (ya_aoba_defaultlength)": {
+          "defaultValue": 20,
+          "type": "Int",
+          "metadata": {
+            "schemaName": "ya_aoba_defaultlength",
+            "description": "行で長さを指定しなかったときの文字数 (8 ～ 64)"
+          }
+        },
+        "Aoba 管理者のメール (ya_aoba_adminmail)": {
+          "defaultValue": "なし",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_aoba_adminmail",
+            "description": "フローが失敗したときの通知の宛先。「なし」にすると通知しない"
+          }
+        }
+      },
+      "triggers": {
+        "行が追加、変更、または削除された場合": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "ya_issuedpassword",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "パスワード生成の処理": {
+          "runAfter": {},
+          "type": "Scope",
+          "actions": {
+            "パスワードの長さ": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": "@min(64, max(8, int(coalesce(triggerOutputs()?['body/ya_length'], parameters('Aoba パスワードの長さの既定値 (ya_aoba_defaultlength)')))))"
+            },
+            "全種類の文字を含むまで生成する": {
+              "runAfter": {
+                "パスワードの長さ": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Until",
+              "expression": "@equals(outputs('全種類の文字を含むか'), true)",
+              "limit": {
+                "count": 60,
+                "timeout": "PT10M"
+              },
+              "actions": {
+                "GUID_の一覧": {
+                  "runAfter": {},
+                  "type": "Compose",
+                  "inputs": [
+                    "@replace(guid(), '-', '')",
+                    "@replace(guid(), '-', '')",
+                    "@replace(guid(), '-', '')",
+                    "@replace(guid(), '-', '')",
+                    "@replace(guid(), '-', '')",
+                    "@replace(guid(), '-', '')"
+                  ],
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  }
+                },
+                "乱数の_16_進表記": {
+                  "runAfter": {
+                    "GUID_の一覧": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@concat(substring(outputs('GUID_の一覧')[0], 0, 12), substring(outputs('GUID_の一覧')[0], 20, 12), substring(outputs('GUID_の一覧')[1], 0, 12), substring(outputs('GUID_の一覧')[1], 20, 12), substring(outputs('GUID_の一覧')[2], 0, 12), substring(outputs('GUID_の一覧')[2], 20, 12), substring(outputs('GUID_の一覧')[3], 0, 12), substring(outputs('GUID_の一覧')[3], 20, 12), substring(outputs('GUID_の一覧')[4], 0, 12), substring(outputs('GUID_の一覧')[4], 20, 12), substring(outputs('GUID_の一覧')[5], 0, 12), substring(outputs('GUID_の一覧')[5], 20, 12))",
+                  "description": "GUID (バージョン 4) のうち、値が決まっている桁を除いた 12 バイトずつを使う",
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs"
+                      ]
+                    }
+                  }
+                },
+                "文字の番号": {
+                  "runAfter": {
+                    "乱数の_16_進表記": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@range(0, outputs('パスワードの長さ'))",
+                    "select": "@add(mul(mod(indexOf('0123456789abcdef', substring(outputs('乱数の_16_進表記'), mul(item(), 2), 1)), 4), 16), indexOf('0123456789abcdef', substring(outputs('乱数の_16_進表記'), add(mul(item(), 2), 1), 1)))"
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  }
+                },
+                "文字の一覧": {
+                  "runAfter": {
+                    "文字の番号": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@body('文字の番号')",
+                    "select": "@substring('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!#$%&*+?', item(), 1)"
+                  },
+                  "runtimeConfiguration": {
+                    "secureData": {
+                      "properties": [
+                        "inputs",
+                        "outputs"
+                      ]
+                    }
+                  }
+                },
+                "全種類の文字を含むか": {
+                  "runAfter": {
+                    "文字の一覧": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@and(greater(length(intersection(body('文字の番号'), range(0, 24))), 0), greater(length(intersection(body('文字の番号'), range(24, 24))), 0), greater(length(intersection(body('文字の番号'), range(48, 8))), 0), greater(length(intersection(body('文字の番号'), range(56, 8))), 0))",
+                  "description": "大文字・小文字・数字・記号を 1 文字以上ずつ含むか"
+                }
+              }
+            },
+            "行を更新する": {
+              "runAfter": {
+                "全種類の文字を含むまで生成する": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_issuedpasswords",
+                  "recordId": "@triggerOutputs()?['body/ya_issuedpasswordid']",
+                  "item/ya_password": "@join(body('文字の一覧'), '')"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "secureData": {
+                  "properties": [
+                    "inputs",
+                    "outputs"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "失敗したときの処理": {
+          "runAfter": {
+            "パスワード生成の処理": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "管理者のメールがあるとき": {
+              "runAfter": {},
+              "type": "If",
+              "expression": {
+                "contains": [
+                  "@parameters('Aoba 管理者のメール (ya_aoba_adminmail)')",
+                  "@@"
+                ]
+              },
+              "actions": {
+                "管理者に通知する": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_office365",
+                      "operationId": "SendEmailV2",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                    },
+                    "parameters": {
+                      "emailMessage/To": "@parameters('Aoba 管理者のメール (ya_aoba_adminmail)')",
+                      "emailMessage/Subject": "[Aoba] パスワードを生成できませんでした",
+                      "emailMessage/Body": "<p>フロー「パスワード生成」の実行に失敗しました。</p><p><a href=\"https://make.powerautomate.com/environments/@{workflow()?['tags']?['environmentName']}/flows/@{workflow()?['name']}/runs/@{workflow()?['run']?['name']}\">実行の詳細</a></p>"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "失敗で終了する": {
+              "runAfter": {
+                "管理者のメールがあるとき": [
+                  "Succeeded",
+                  "Failed",
+                  "TimedOut",
+                  "Skipped"
+                ]
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "message": "パスワードを生成できませんでした"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

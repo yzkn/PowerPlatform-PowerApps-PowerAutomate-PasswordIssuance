@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b1f1ae7e-fdaf-41c4-8ca6-e95b4175ac45}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_subject" select="1" icon="1" preview="1">
+        <row name="result" id="ya_issuedpasswordid">
+          <cell name="ya_subject" width="300" />
+          <cell name="createdon" width="125" />
+          <cell name="ya_passwordhint" width="166" />
+          <cell name="ya_purpose" width="100" />
+          <cell name="ya_purposeurl" width="100" />
+          <cell name="createdby" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_issuedpassword">
+          <attribute name="ya_issuedpasswordid" />
+          <attribute name="ya_subject" />
+          <attribute name="createdon" />
+          <order attribute="ya_subject" descending="false" />
+          <attribute name="ya_passwordhint" />
+          <attribute name="ya_purpose" />
+          <attribute name="ya_purposeurl" />
+          <attribute name="createdby" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="発行済パスワードの高度な検索ビュー" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
