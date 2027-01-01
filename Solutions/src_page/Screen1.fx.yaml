@@ -116,7 +116,7 @@
                     Height: =Parent.Height
                     HoverFill: =varStyle.iconButtonFill
                     OnSelect: |-
-                        =NewForm(EditForm1); UpdateContext({newMode: true, showPassword: false});
+                        =NewForm(EditForm1); UpdateContext({newMode: true, showPassword: false, qrValue: ""});
                     PressedFill: =RGBA(0, 0, 0, 0)
                     TabIndex: =0
                     Tooltip: ="新しいレコード"
@@ -135,7 +135,7 @@
             Layout: =Layout.Vertical
             LoadingSpinner: =LoadingSpinner.Data
             OnSelect: |-
-                =UpdateContext({ itemSelected: true, CurrentItem: ThisItem, showPassword: false })
+                =UpdateContext({ itemSelected: true, CurrentItem: ThisItem, showPassword: false, qrValue: "" })
             TabIndex: =0
             TemplateFill: =If(Self.IsSelected, RGBA(0,0,0,0.05), RGBA(0,0,0,0))
             TemplatePadding: =0
@@ -316,7 +316,7 @@
                 HoverFill: =RGBA(0, 0, 0, 0)
                 Icon: =Icon.ChevronLeft
                 OnSelect: |-
-                    =UpdateContext({itemSelected:false})
+                    =UpdateContext({itemSelected:false, qrValue: ""})
                 PaddingBottom: =varStyle.iconPadding
                 PaddingLeft: =varStyle.iconPadding
                 PaddingRight: =varStyle.iconPadding
@@ -348,7 +348,7 @@
                 HoverFill: =RGBA(0, 0, 0, 0)
                 Icon: =Icon.Trash
                 OnSelect: |-
-                    =UpdateContext({deleteMode:true, deleteCancelled:false, selectedRecord: BrowseGallery1.Selected })
+                    =UpdateContext({deleteMode:true, qrValue: "", deleteCancelled:false, selectedRecord: BrowseGallery1.Selected })
                 PaddingBottom: =varStyle.iconPadding
                 PaddingLeft: =varStyle.iconPadding
                 PaddingRight: =varStyle.iconPadding
@@ -380,7 +380,7 @@
                 HoverFill: =RGBA(0, 0, 0, 0)
                 Icon: =Icon.Edit
                 OnSelect: |-
-                    =UpdateContext({selectedRecord: BrowseGallery1.Selected, editMode:true})
+                    =UpdateContext({selectedRecord: BrowseGallery1.Selected, editMode:true, qrValue: ""})
                 PaddingBottom: =varStyle.iconPadding
                 PaddingLeft: =varStyle.iconPadding
                 PaddingRight: =varStyle.iconPadding
@@ -588,7 +588,7 @@
             OnFailure: =Notify("保存できません。フォームにエラーがないか確認してください。",NotificationType.Error)
             OnSuccess: |-
                 =UpdateContext({ CurrentItem: Self.LastSubmit, editMode: false, newMode: false })
-            Visible: =!deleteMode
+            Visible: =And(!deleteMode, IsBlank(qrValue))
             Width: =Parent.Width
             Y: =TopBar_RightContainer1.Y + TopBar_RightContainer1.Height
             ZIndex: =3
@@ -1066,7 +1066,7 @@
                 =If(IsBlank(パスワード_DataCard1.Default), Refresh(発行済パスワード), UpdateContext({showPassword: !showPassword}))
             Text: =If(IsBlank(パスワード_DataCard1.Default), "再読み込み", showPassword, "パスワードを隠す", "パスワードを表示する")
             VerticalAlignment: =VerticalAlign.Middle
-            Visible: =And(!deleteMode, !newMode)
+            Visible: =And(!deleteMode, !newMode, IsBlank(qrValue))
             Width: =180
             X: =EditForm1.X + 24
             Y: =EditForm1.Y + EditForm1.Height + 12
@@ -1079,12 +1079,121 @@
             Font: =Font.'Segoe UI'
             FontWeight: =FontWeight.Normal
             Height: =36
-            OnSelect: |-
-                =Copy(パスワード_DataCard1.Default); Notify("パスワードをコピーしました。", NotificationType.Success)
+            OnSelect: =Copy(パスワード_DataCard1.Default); Notify("パスワードをコピーしました。", NotificationType.Success)
             Text: ="パスワードをコピーする"
             VerticalAlignment: =VerticalAlign.Middle
-            Visible: =And(!deleteMode, !newMode)
+            Visible: =And(!deleteMode, !newMode, IsBlank(qrValue))
             Width: =180
             X: =ShowPasswordButton.X + ShowPasswordButton.Width + 12
             Y: =EditForm1.Y + EditForm1.Height + 12
             ZIndex: =6
+
+        ShowQrButton1 As ボタン:
+            Alignment: =Align.Center
+            ButtonType: ='Button.ButtonType'.Standard
+            DisplayMode: =If(Or(editMode, IsBlank(パスワード_DataCard1.Default)), DisplayMode.Disabled, DisplayMode.Edit)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Normal
+            Height: =36
+            OnSelect: |-
+                =UpdateContext({qrValue: パスワード_DataCard1.Default, showPassword: false})
+            Text: ="QR コードを表示する"
+            VerticalAlignment: =VerticalAlign.Middle
+            Visible: =And(!deleteMode, !newMode, IsBlank(qrValue))
+            Width: =180
+            X: =If(Parent.Width < 620, ShowPasswordButton.X, Button1.X + Button1.Width + 12)
+            Y: =If(Parent.Width < 620, ShowPasswordButton.Y + ShowPasswordButton.Height + 12, ShowPasswordButton.Y)
+            ZIndex: =7
+
+        QrOverlay1 As groupContainer:
+            DropShadow: =DropShadow.Light
+            Height: =Parent.Height - Self.Y
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            Visible: =!IsBlank(qrValue)
+            Width: =Parent.Width
+            Y: =TopBottomDivider1.Y + TopBottomDivider1.Height
+            ZIndex: =8
+
+            QrTitle1 As label:
+                Align: =Align.Center
+                Color: =RGBA(50, 49, 48, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                Font: =Font.'Segoe UI'
+                Height: =32
+                Live: =Live.Polite
+                Text: ="「" & 件名_DataCard1.Default & "」のパスワード"
+                Width: =Parent.Width - 48
+                X: =24
+                Y: =16
+                ZIndex: =1
+
+            "QrCode1 As 'QR コード'":
+                DisplayMode: =DisplayMode.Edit
+                Height: =Self.Width
+                label: =件名_DataCard1.Default & " のパスワードの QR コード"
+                value: =qrValue
+                Width: =Max(120, Min(320, Parent.Width - 48, Parent.Height - 180))
+                X: =(Parent.Width - Self.Width) / 2
+                Y: =QrTitle1.Y + QrTitle1.Height + 8
+                ZIndex: =2
+
+            QrHint1 As label:
+                Align: =Align.Center
+                Color: =RGBA(50, 49, 48, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                Font: =Font.'Segoe UI'
+                Height: =44
+                Text: ="周りの人から見えないことを確かめてください。読み取った端末の履歴に残ることがあります。"
+                Width: =Parent.Width - 48
+                X: =24
+                Y: =QrCode1.Y + QrCode1.Height + 8
+                ZIndex: =3
+
+            QrCloseButton1 As button:
+                BorderColor: =RGBA(0, 0, 0, 0)
+                BorderStyle: =varStyle.borderStyle
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderColor: =varStyle.focusBorderColor
+                FocusedBorderThickness: =varStyle.focusBorderThickness
+                Height: =32
+                OnSelect: |-
+                    =UpdateContext({qrValue: ""})
+                RadiusBottomLeft: =3
+                RadiusBottomRight: =3
+                RadiusTopLeft: =3
+                RadiusTopRight: =3
+                Text: ="閉じる"
+                Width: =96
+                X: =(Parent.Width - Self.Width) / 2
+                Y: =QrHint1.Y + QrHint1.Height + 8
+                ZIndex: =4
+
+            QrFocusTimer1 As timer:
+                BorderColor: =RGBA(0, 120, 212, 1)
+                BorderStyle: =BorderStyle.None
+                DisabledBorderColor: =RGBA(244, 244, 244, 1)
+                DisabledColor: =RGBA(166, 166, 166, 1)
+                DisabledFill: =RGBA(244, 244, 244, 1)
+                Duration: =200
+                Fill: =RGBA(0, 120, 212, 1)
+                FocusedBorderThickness: =2
+                Font: =Font.'Segoe UI'
+                Height: =0
+                HoverBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                HoverColor: =RGBA(255, 255, 255, 1)
+                HoverFill: =ColorFade(RGBA(0, 120, 212, 1), -10%)
+                OnTimerEnd: =SetFocus(QrCloseButton1)
+                PressedBorderColor: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                PressedColor: =RGBA(255, 255, 255, 1)
+                PressedFill: =ColorFade(RGBA(0, 120, 212, 1), -30%)
+                Size: =10.5
+                Start: =!IsBlank(qrValue)
+                TabIndex: =-1
+                Text: =""
+                Visible: =false
+                Width: =0
+                ZIndex: =5
+
